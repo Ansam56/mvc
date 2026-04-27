@@ -1,0 +1,30 @@
+﻿@model IEnumerable<User> 
+@{
+    ViewData["Title"] = "Index";
+}
+<h1>All Users</h1>
+<table class="table">
+    <thead>
+        <tr>
+            @* <td>@Html.DisplayNameFor(u => u.UserId)</td> *@
+            <td>@Html.DisplayNameFor(u => u.UserName)</td>
+            <td>@Html.DisplayNameFor(u => u.CreatedAt)</td>
+            <td>@Html.DisplayNameFor(u => u.Password)</td>
+            <td>Action</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model) 
+        {
+            <tr>
+                @* <td>@user.UserId</td> *@
+                <td>@user.UserName</td>
+                <td>@user.CreatedAt</td>
+                <td>@user.Password</td>
+                <td><a asp-controller="Users" asp-action="IsActive" asp-route-id="@user.UserId">Not Active</a></td>
+            </tr>
+            
+        }
+    </tbody>
+</table>
+
